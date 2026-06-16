@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/.solution-files/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="AutoClicker\AutoClicker.csproj" />
+</Solution>
