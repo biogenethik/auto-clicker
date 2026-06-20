@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/.github/">
+    <File Path=".github/copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/.github/instructions/">
+    <File Path=".github/instructions/auto-clicker.instructions.md" />
+  </Folder>
   <Folder Name="/.solution-files/">
     <File Path=".gitignore" />
     <File Path="README.md" />

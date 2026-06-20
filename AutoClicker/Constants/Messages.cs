@@ -13,7 +13,6 @@ public static class Messages
     // Engine status
     public const string Stopped = "  >>> STOPPED";
     public const string Started = "  >>> STARTED - pressing '{0}' every {1:F2}-{2:F2}s";
-    public const string Goodbye = "\n  Goodbye!\n";
 
     // Config
     public const string ConfigNotFound = "  Config file '{0}' not found.";
@@ -24,14 +23,9 @@ public static class Messages
 
     // Validation
     public const string HotkeyMustBeKeyboard = "{0} must be a keyboard key.";
-    public const string UnknownKey =
-        "Unknown key: '{0}'. Use a single character, a special key " +
-        "(f1-f12, space, enter, tab, etc.), or mouse_left / mouse_right / mouse_middle.";
+    public const string UnknownKey = "Unknown key: '{0}'. Use a letter (a-z), digit (0-9), a special key (f1-f12, space, enter, tab, etc.), or mouse_left / mouse_right / mouse_middle.";
 
     // Fatal
     public const string FatalError = "  Fatal error: {0}";
 
-    // CLI
-    public const string UnknownArgument = "  Unknown argument: '{0}'. Usage: dotnet run -- --config <path>";
-    public const string MissingConfigPath = "  --config requires a file path. Usage: dotnet run -- --config <path>";
 }

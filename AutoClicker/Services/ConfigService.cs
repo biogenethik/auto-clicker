@@ -4,35 +4,39 @@ using System.Text.Json;
 
 namespace AutoClicker.Services;
 
-public sealed class ConfigLoader
+public sealed class ConfigService
 {
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
         WriteIndented = true,
     };
 
-    public static AppConfig Load(string path)
+    public static AppConfigModel Load(string path)
     {
         var json = File.ReadAllText(path);
-        var config = JsonSerializer.Deserialize<AppConfig>(json)
+        var config = JsonSerializer.Deserialize<AppConfigModel>(json)
             ?? throw new InvalidOperationException(Messages.ConfigParseFailed);
 
         if (config.MinInterval < 0 || config.MaxInterval < 0)
             throw new InvalidOperationException(Messages.ConfigIntervalsNegative);
 
         if (config.MinInterval > config.MaxInterval)
-            config = config with { MinInterval = config.MaxInterval, MaxInterval = config.MinInterval };
+        {
+            var min = config.MaxInterval;
+            var max = config.MinInterval;
+            config = config with { MinInterval = min, MaxInterval = max };
+        }
 
         return config;
     }
 
     public static void CreateDefault(string path)
     {
-        var config = new AppConfig
+        var config = new AppConfigModel
         {
-            Key = "e",
+            Key = "f",
             MinInterval = 1.0,
-            MaxInterval = 3.0,
+            MaxInterval = 1.5,
             ToggleHotkey = "f6",
             ExitHotkey = "f8",
         };

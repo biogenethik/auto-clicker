@@ -1,6 +1,6 @@
-using System.Runtime.InteropServices;
 using AutoClicker.Enums;
 using AutoClicker.Interfaces;
+using System.Runtime.InteropServices;
 
 namespace AutoClicker.Infrastructure;
 

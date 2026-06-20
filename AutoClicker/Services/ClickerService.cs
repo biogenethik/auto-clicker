@@ -5,13 +5,13 @@ using AutoClicker.Models;
 
 namespace AutoClicker.Services;
 
-sealed class ClickerEngine
+sealed class ClickerService
 {
     private const int PollingIntervalMs = 50;
 
-    private readonly ResolvedKey _actionKey;
-    private readonly ResolvedKey _toggleKey;
-    private readonly ResolvedKey _exitKey;
+    private readonly ResolvedKeyModel _actionKey;
+    private readonly ResolvedKeyModel _toggleKey;
+    private readonly ResolvedKeyModel _exitKey;
     private readonly double _minInterval;
     private readonly double _maxInterval;
     private readonly IInputSender _inputSender;
@@ -22,15 +22,15 @@ sealed class ClickerEngine
     private volatile bool _active;
     private readonly Random _random = new();
 
-    public ClickerEngine(
-        AppConfig config,
+    public ClickerService(
+        AppConfigModel config,
         IInputSender inputSender,
         IKeyStateReader keyStateReader,
         Action<string> log)
     {
-        _actionKey = ResolvedKey.Parse(config.Key);
-        _toggleKey = ResolvedKey.Parse(config.ToggleHotkey);
-        _exitKey = ResolvedKey.Parse(config.ExitHotkey);
+        _actionKey = KeyParserService.Parse(config.Key);
+        _toggleKey = KeyParserService.Parse(config.ToggleHotkey);
+        _exitKey = KeyParserService.Parse(config.ExitHotkey);
         _minInterval = config.MinInterval;
         _maxInterval = config.MaxInterval;
         _inputSender = inputSender;
@@ -52,7 +52,7 @@ sealed class ClickerEngine
             [_toggleKey.VirtualKeyCode] = Toggle,
             [_exitKey.VirtualKeyCode] = Stop,
         };
-        var hotkeyListener = new HotkeyListener(_keyStateReader, hotkeys, PollingIntervalMs);
+        var hotkeyListener = new HotkeyService(_keyStateReader, hotkeys, PollingIntervalMs);
 
         var hotkeyThread = new Thread(() => hotkeyListener.Run(_cts.Token)) { IsBackground = true, Name = "Hotkeys" };
         var clickThread = new Thread(ClickLoop) { IsBackground = true, Name = "Clicker" };
@@ -63,7 +63,6 @@ sealed class ClickerEngine
         _cts.Token.WaitHandle.WaitOne();
 
         _active = false;
-        _log(Messages.Goodbye);
     }
 
     public void Stop() => _cts.Cancel();

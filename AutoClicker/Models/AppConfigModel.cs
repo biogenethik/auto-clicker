@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace AutoClicker.Models;
 
-public sealed record AppConfig
+public sealed record AppConfigModel
 {
     [JsonPropertyName("key")]
     public required string Key { get; init; }

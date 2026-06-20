@@ -44,7 +44,7 @@ The actual delay between each action is a **random value** between `min_interval
 
 ### Supported Keys
 
-- **Single characters**: `a`, `b`, `1`, `2`, etc.
+- **Letters and digits**: `a`–`z`, `0`–`9`
 - **Special keys**: `f1`–`f12`, `space`, `enter`, `tab`, `esc`, `shift`, `ctrl`, `alt`, `up`, `down`, `left`, `right`, `backspace`, `delete`, `home`, `end`, `page_up`, `page_down`, `insert`
 - **Mouse buttons**: `mouse_left`, `mouse_right`, `mouse_middle`
 
@@ -70,12 +70,6 @@ The actual delay between each action is a **random value** between `min_interval
     "toggle_hotkey": "f6",
     "exit_hotkey": "f8"
 }
-```
-
-## Custom Config File
-
-```bash
-dotnet run -- --config my_profile.json
 ```
 
 ## Requirements

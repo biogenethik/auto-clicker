@@ -5,13 +5,13 @@ namespace AutoClicker.Services;
 /// <summary>
 /// Polls key states and fires registered callbacks on key-down transitions (edge detection).
 /// </summary>
-sealed class HotkeyListener
+sealed class HotkeyService
 {
     private readonly IKeyStateReader _keyStateReader;
     private readonly Dictionary<ushort, Action> _hotkeys;
     private readonly int _pollingIntervalMs;
 
-    public HotkeyListener(IKeyStateReader keyStateReader, Dictionary<ushort, Action> hotkeys, int pollingIntervalMs = 50)
+    public HotkeyService(IKeyStateReader keyStateReader, Dictionary<ushort, Action> hotkeys, int pollingIntervalMs = 50)
     {
         _keyStateReader = keyStateReader;
         _hotkeys = hotkeys;

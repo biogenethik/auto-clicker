@@ -1,15 +1,11 @@
 using AutoClicker.Constants;
 using AutoClicker.Enums;
+using AutoClicker.Models;
 
-namespace AutoClicker.Models;
+namespace AutoClicker.Services;
 
-public sealed record ResolvedKey
+public static class KeyParserService
 {
-    public InputType Type { get; init; }
-    public ushort VirtualKeyCode { get; init; }
-    public MouseButton MouseButton { get; init; }
-    public string DisplayName { get; init; } = "";
-
     private static readonly Dictionary<string, ushort> SpecialKeys = new(StringComparer.OrdinalIgnoreCase)
     {
         ["f1"] = 0x70,
@@ -53,13 +49,13 @@ public sealed record ResolvedKey
         ["mouse_middle"] = MouseButton.Middle,
     };
 
-    public static ResolvedKey Parse(string keyName)
+    public static ResolvedKeyModel Parse(string keyName)
     {
         var normalized = keyName.Trim().ToLowerInvariant();
 
         if (MouseButtons.TryGetValue(normalized, out var mouseBtn))
         {
-            return new ResolvedKey
+            return new ResolvedKeyModel
             {
                 Type = InputType.Mouse,
                 MouseButton = mouseBtn,
@@ -69,7 +65,7 @@ public sealed record ResolvedKey
 
         if (SpecialKeys.TryGetValue(normalized, out var vk))
         {
-            return new ResolvedKey
+            return new ResolvedKeyModel
             {
                 Type = InputType.Keyboard,
                 VirtualKeyCode = vk,
@@ -80,12 +76,16 @@ public sealed record ResolvedKey
         if (keyName.Trim().Length == 1)
         {
             var c = char.ToUpperInvariant(keyName.Trim()[0]);
-            return new ResolvedKey
+
+            if (char.IsAsciiLetterOrDigit(c))
             {
-                Type = InputType.Keyboard,
-                VirtualKeyCode = (ushort)c,
-                DisplayName = keyName.Trim(),
-            };
+                return new ResolvedKeyModel
+                {
+                    Type = InputType.Keyboard,
+                    VirtualKeyCode = (ushort)c,
+                    DisplayName = keyName.Trim(),
+                };
+            }
         }
 
         throw new ArgumentException(string.Format(Messages.UnknownKey, keyName));
