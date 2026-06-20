@@ -1,6 +1,6 @@
 # Auto-Clicker
 
-Configurable auto key-presser / mouse-clicker with **random intervals** to simulate human-like input in games. Uses Windows `SendInput` API with scan codes for broad game compatibility.
+Configurable auto key-presser / mouse-clicker with **random intervals** to simulate human-like input. Uses Windows `SendInput` API with scan codes for broad compatibility.
 
 ## Quick Start
 
@@ -11,12 +11,7 @@ dotnet run
 
 ## Controls
 
-| Hotkey | Action               |
-|--------|----------------------|
-| **F6** | Start / Stop toggle  |
-| **F8** | Exit the application |
-
-Both hotkeys are configurable in `config.json`.
+Toggle and exit hotkeys are configured in `config.json` (defaults: **F6** to start/stop, **F8** to exit).
 
 ## Configuration
 
@@ -24,9 +19,9 @@ Edit `config.json` (created automatically on first run):
 
 ```json
 {
-    "key": "e",
+    "key": "f",
     "min_interval": 1.0,
-    "max_interval": 3.0,
+    "max_interval": 1.5,
     "toggle_hotkey": "f6",
     "exit_hotkey": "f8"
 }
